@@ -78,6 +78,7 @@ class OpenAIChatTransport(BaseProvider):
         )
         http_client = None
         if config.proxy:
+            logger.debug(f"Using proxy for {provider_name}: {config.proxy}")
             http_client = httpx.AsyncClient(
                 proxy=config.proxy,
                 timeout=httpx.Timeout(
@@ -86,6 +87,7 @@ class OpenAIChatTransport(BaseProvider):
                     read=config.http_read_timeout,
                     write=config.http_write_timeout,
                 ),
+                limits=httpx.Limits(max_keepalive_connections=5, max_connections=10),
             )
         self._client = AsyncOpenAI(
             api_key=self._api_key,

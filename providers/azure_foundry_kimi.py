@@ -29,6 +29,7 @@ class AzureFoundryKimiProvider(OpenAIChatTransport):
                 reasoning_replay=ReasoningReplayMode.REASONING_CONTENT
                 if thinking_enabled
                 else ReasoningReplayMode.DISABLED,
+                vision_supported=self._config.supports_vision,
             )
         except OpenAIConversionError as exc:
             raise InvalidRequestError(str(exc)) from exc

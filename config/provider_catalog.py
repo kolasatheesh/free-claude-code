@@ -121,7 +121,8 @@ PROVIDER_CATALOG: dict[str, ProviderDescriptor] = {
         credential_env="AZURE_API_KEY",
         credential_attr="azure_api_key",
         base_url_attr="azure_foundry_base_url",
-        capabilities=("chat", "streaming", "tools", "thinking"),
+        proxy_attr="azure_foundry_proxy",
+        capabilities=("chat", "streaming", "tools", "thinking", "vision"),
     ),
     "azure_foundry_minimax": ProviderDescriptor(
         provider_id="azure_foundry_minimax",
@@ -129,7 +130,8 @@ PROVIDER_CATALOG: dict[str, ProviderDescriptor] = {
         credential_env="AZURE_API_KEY",
         credential_attr="azure_api_key",
         base_url_attr="azure_foundry_base_url",
-        capabilities=("chat", "streaming", "tools", "thinking"),
+        proxy_attr="azure_foundry_proxy",
+        capabilities=("chat", "streaming", "tools", "thinking", "vision"),
     ),
     "azure_cognitive_gpt": ProviderDescriptor(
         provider_id="azure_cognitive_gpt",
@@ -137,7 +139,7 @@ PROVIDER_CATALOG: dict[str, ProviderDescriptor] = {
         credential_env="AZURE_GPT_API_KEY",
         credential_attr="azure_gpt_api_key",
         base_url_attr="azure_gpt_endpoint",
-        capabilities=("chat", "streaming", "tools"),
+        capabilities=("chat", "streaming", "tools", "vision"),
     ),
 }
 

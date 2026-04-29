@@ -12,5 +12,3 @@ debug-*.log
 .coverage
 llama_cache
 .smoke-results
-server.2026-04-28*.log
-test_azure_provider.py

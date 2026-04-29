@@ -137,6 +137,8 @@ def build_provider_config(
         settings, descriptor.base_url_attr, descriptor.default_base_url or ""
     )
     proxy = _string_attr(settings, descriptor.proxy_attr)
+    # Check if provider supports vision capability
+    vision_supported = "vision" in descriptor.capabilities
     return ProviderConfig(
         api_key=credential,
         base_url=base_url or descriptor.default_base_url,
@@ -150,6 +152,7 @@ def build_provider_config(
         proxy=proxy,
         log_raw_sse_events=settings.log_raw_sse_events,
         log_api_error_tracebacks=settings.log_api_error_tracebacks,
+        supports_vision=vision_supported,
     )
 
 

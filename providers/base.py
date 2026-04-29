@@ -28,6 +28,7 @@ class ProviderConfig(BaseModel):
     proxy: str = ""
     log_raw_sse_events: bool = False
     log_api_error_tracebacks: bool = False
+    supports_vision: bool = False
 
 
 class BaseProvider(ABC):
