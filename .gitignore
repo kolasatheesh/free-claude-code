@@ -1,0 +1,16 @@
+__pycache__
+.claude
+.cursor
+.pytest_cache
+.ruff_cache
+.serena
+.venv
+agent_workspace
+.env
+server.log
+debug-*.log
+.coverage
+llama_cache
+.smoke-results
+server.2026-04-28*.log
+test_azure_provider.py
